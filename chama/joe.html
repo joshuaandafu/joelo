@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Vildex Software Solution delivers cutting-edge digital transformation, custom software, and AI-driven tools for modern enterprises. Scalable, secure, and built for growth." />
+  <meta name="keywords" content="software development, custom software, AI solutions, digital transformation, Vildex" />
+  <meta name="author" content="Vildex Software Solution" />
+  <meta property="og:title" content="Vildex Software Solution – Build Smarter, Scale Faster" />
+  <meta property="og:description" content="Enterprise-grade software, AI integration, and modern web solutions tailored to your business." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>Vildex Software Solution | Build Smarter. Scale Faster.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fefefe;
+      color: #111827;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* custom wave distortion filter (matching aesthetic) */
+    svg {
+      display: none;
+    }
+
+    /* modern glassmorphic navigation (same vibe but cleaner) */
+    .glass-nav {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: auto;
+      max-width: 90vw;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      border-radius: 60px;
+      padding: 6px 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      z-index: 1000;
+      transition: all 0.2s ease;
+    }
+
+    .nav-list {
+      display: flex;
+      gap: 0.5rem;
+      list-style: none;
+      margin: 0;
+      padding: 0 8px;
+    }
+
+    .nav-list li a {
+      display: inline-block;
+      padding: 12px 22px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #1f2937;
+      text-decoration: none;
+      border-radius: 40px;
+      transition: all 0.25s ease;
+      letter-spacing: -0.2px;
+    }
+
+    .nav-list li a:hover,
+    .nav-list li a.active {
+      background: #0a0c10;
+      color: white;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    /* main sections */
+    section {
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    .hero-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, #f8faff 0%, #eef2ff 100%);
+      position: relative;
+      isolation: isolate;
+    }
+
+    .container-wide {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 2rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-content h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #0f172a, #2563eb);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      color: #334155;
+      margin-bottom: 2rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: #0f172a;
+      color: white;
+      padding: 0.9rem 2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: #1e293b;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.2);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #0f172a;
+      color: #0f172a;
+      padding: 0.9rem 2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: #0f172a;
+      color: white;
+    }
+
+    .hero-visual {
+      background: radial-gradient(circle at 30% 40%, rgba(37, 99, 235, 0.08), transparent);
+      border-radius: 2rem;
+      text-align: center;
+    }
+
+    .hero-visual img {
+      max-width: 100%;
+      border-radius: 2rem;
+      box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.2);
+    }
+
+    /* benefits grid */
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+
+    .benefit-card {
+      background: white;
+      border-radius: 28px;
+      padding: 2rem;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+      transition: all 0.2s;
+      border: 1px solid #eef2ff;
+    }
+
+    .benefit-card i {
+      font-size: 2.5rem;
+      color: #2563eb;
+      margin-bottom: 1rem;
+    }
+
+    .benefit-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    /* features overview */
+    .features-showcase {
+      background: #f9fafb;
+      border-radius: 3rem;
+      padding: 3rem 2rem;
+      margin: 3rem 0;
+    }
+
+    .feature-item {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .feature-text {
+      flex: 1;
+    }
+
+    .feature-icon {
+      font-size: 2.8rem;
+      background: #eef2ff;
+      width: 70px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 24px;
+    }
+
+    /* testimonials */
+    .testimonials {
+      background: #ffffff;
+      padding: 3rem 0;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .testimonial-card {
+      background: #f8fafc;
+      padding: 1.8rem;
+      border-radius: 2rem;
+      border-left: 4px solid #2563eb;
+    }
+
+    /* pricing table */
+    .pricing-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      margin: 2rem 0;
+    }
+
+    .pricing-card {
+      background: white;
+      border-radius: 2rem;
+      flex: 1;
+      min-width: 260px;
+      padding: 2rem;
+      box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.08);
+      border: 1px solid #e2e8f0;
+      transition: transform 0.2s;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .pricing-card.popular {
+      border-top: 5px solid #2563eb;
+      position: relative;
+    }
+
+    .price {
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin: 1rem 0;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin: 1.5rem 0;
+    }
+
+    .feature-list li {
+      margin: 0.75rem 0;
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .faq-section {
+      max-width: 800px;
+      margin: 3rem auto;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 1.2rem 0;
+    }
+
+    /* contact form */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      background: white;
+      border-radius: 2rem;
+      padding: 2rem;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+    }
+
+    form input, form textarea, form select {
+      width: 100%;
+      padding: 0.9rem;
+      margin-top: 0.25rem;
+      margin-bottom: 1.2rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 1rem;
+      font-family: inherit;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #cbd5e6;
+      padding: 3rem 2rem 1.5rem;
+      margin-top: 4rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 2rem;
+      max-width: 1280px;
+      margin: auto;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid #1e293b;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .hero-content h1 {
+        font-size: 2.4rem;
+      }
+      .glass-nav {
+        width: 95%;
+        padding: 4px 8px;
+      }
+      .nav-list li a {
+        padding: 8px 12px;
+        font-size: 0.8rem;
+      }
+    }
+
+    /* blog cards */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .blog-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+      border: 1px solid #edf2f7;
+    }
+    .blog-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .blog-content {
+      padding: 1.5rem;
+    }
+
+    .hidden-page {
+      display: none;
+    }
+    .active-page {
+      display: block;
+    }
+    .auth-container {
+      max-width: 480px;
+      margin: 6rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 2rem;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.05);
+    }
+    .legal-container {
+      max-width: 900px;
+      margin: 5rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 2rem;
+    }
+    button {
+      background: none;
+      border: none;
+    }
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 60px;
+      z-index: 1200;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <svg style="display: none">
+    <defs>
+      <filter id="wave-distort" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.0038 0.0038" numOctaves="1" seed="2" result="roughNoise" />
+        <feGaussianBlur in="roughNoise" stdDeviation="8.5" result="softNoise" />
+        <feComposite operator="arithmetic" k1="0" k2="1" k3="2" k4="0" in="softNoise" result="mergedMap" />
+        <feDisplacementMap in="SourceGraphic" in2="mergedMap" scale="-42" xChannelSelector="G" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <nav class="glass-nav">
+    <ul class="nav-list" id="dynamicNav">
+      <li><a href="#" data-page="home">Home</a></li>
+      <li><a href="#" data-page="product">Services</a></li>
+      <li><a href="#" data-page="projects">Products</a></li>
+      <li><a href="#" data-page="pricing">Pricing</a></li>
+      <li><a href="#" data-page="about">About</a></li>
+      <li><a href="#" data-page="contact">Contact</a></li>
+      <li><a href="#" data-page="blog">Blog</a></li>
+      <li><a href="#" data-page="signup" class="btn-outline" style="background:#0f172a; color:white; padding:8px 18px;">Sign Up</a></li>
+    </ul>
+  </nav>
+
+  <main id="app-root">
+    <!-- HOME PAGE -->
+    <div id="home-page" class="active-page">
+      <section class="hero-section">
+        <div class="container-wide">
+          <div class="hero-grid">
+            <div class="hero-content">
+              <h1>Build smarter.<br>Scale faster with Vildex.</h1>
+              <p>We craft high-performance software, AI-powered platforms, and digital tools that transform enterprises. From startups to global brands — we deliver innovation that matters.</p>
+              <div class="btn-group">
+                <a href="#" class="btn-primary" data-nav="product">Explore services <i class="fas fa-arrow-right"></i></a>
+                <a href="#" class="btn-outline" data-nav="contact">Book a demo →</a>
+              </div>
+            </div>
+            <div class="hero-visual">
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.1.0&auto=format&fit=crop&w=1170&q=80" alt="Vildex software team collaboration" style="width:100%; border-radius: 2rem;">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="container-wide">
+        <div class="benefits-grid">
+          <div class="benefit-card"><i class="fas fa-rocket"></i><h3>10x faster delivery</h3><p>Agile development & CI/CD pipelines reduce time-to-market.</p></div>
+          <div class="benefit-card"><i class="fas fa-shield-alt"></i><h3>Enterprise security</h3><p>Bank-grade encryption, compliance-ready (GDPR, SOC2).</p></div>
+          <div class="benefit-card"><i class="fas fa-brain"></i><h3>AI-first approach</h3><p>Intelligent automation & predictive analytics built-in.</p></div>
+          <div class="benefit-card"><i class="fas fa-chart-line"></i><h3>Scalable architecture</h3><p>Handle millions of users without breaking a sweat.</p></div>
+        </div>
+
+        <div class="features-showcase">
+          <h2 class="section-title">Flagship solutions</h2>
+          <div class="feature-item"><div class="feature-icon"><i class="fas fa-code"></i></div><div class="feature-text"><h3>Custom software engineering</h3><p>End-to-end development: web, mobile, desktop. Tailored to your unique workflows and business logic.</p></div></div>
+          <div class="feature-item"><div class="feature-icon"><i class="fas fa-cloud-upload-alt"></i></div><div class="feature-text"><h3>Cloud & DevOps transformation</h3><p>AWS, Azure, GCP experts. Automate infrastructure, reduce costs, increase reliability.</p></div></div>
+          <div class="feature-item"><div class="feature-icon"><i class="fas fa-chart-simple"></i></div><div class="feature-text"><h3>Data analytics & AI</h3><p>Actionable dashboards, ML models, and generative AI integration to unlock hidden insights.</p></div></div>
+        </div>
+
+        <div class="testimonials">
+          <h2 class="section-title">Trusted by innovators</h2>
+          <div class="testimonial-grid">
+            <div class="testimonial-card"><i class="fas fa-star" style="color:#f59e0b"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><p>"Vildex delivered our fintech MVP in 8 weeks. Exceptional quality and strategic insights."</p><strong>— CTO, FinScale</strong></div>
+            <div class="testimonial-card"><i class="fas fa-star" style="color:#f59e0b"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><p>"Their AI module increased our retention by 34%. True partners."</p><strong>— Product Lead, HealthWave</strong></div>
+            <div class="testimonial-card"><i class="fas fa-star" style="color:#f59e0b"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><p>"From concept to deployment, Vildex redefined our digital experience."</p><strong>— CEO, RetailX</strong></div>
+          </div>
+        </div>
+        
+        <div style="text-align:center; margin: 4rem 0;"><a href="#" class="btn-primary" data-nav="pricing">View pricing plans <i class="fas fa-arrow-right"></i></a></div>
+      </div>
+    </div>
+
+    <!-- PRODUCT / SERVICES PAGE -->
+    <div id="product-page" class="hidden-page container-wide">
+      <div style="margin-top: 120px;"><h1 class="section-title">What we build</h1><p style="text-align:center; max-width:700px; margin:auto">Modern, secure, and future-ready digital products that drive real business outcomes.</p></div>
+      <div class="benefits-grid" style="margin-top: 3rem;">
+        <div class="benefit-card"><i class="fas fa-mobile-alt"></i><h3>Mobile & Web apps</h3><p>React Native, Flutter, Next.js — cross-platform perfection.</p></div>
+        <div class="benefit-card"><i class="fas fa-robot"></i><h3>AI automation</h3><p>Chatbots, computer vision, LLM fine-tuning for industry use.</p></div>
+        <div class="benefit-card"><i class="fas fa-database"></i><h3>Legacy modernization</h3><p>Migrate old systems to modern cloud-native stacks.</p></div>
+      </div>
+      <div class="features-showcase"><h3>Use cases that deliver impact</h3><div class="feature-item"><div><i class="fas fa-hospital-user fa-2x"></i></div><div><strong>Healthcare:</strong> Telemedicine platform with HIPAA compliance and real-time vitals.</div></div>
+      <div class="feature-item"><div><i class="fas fa-chart-line fa-2x"></i></div><div><strong>Fintech:</strong> Digital wallets, fraud detection, and blockchain integrations.</div></div>
+      <div class="feature-item"><div><i class="fas fa-store fa-2x"></i></div><div><strong>E‑commerce:</strong> Headless commerce, personalization engines, 99.9% uptime.</div></div></div>
+      <div class="hero-visual" style="margin:2rem 0;"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.1.0&auto=format&fit=crop&w=1115&q=80" alt="software dashboard" style="border-radius:2rem; width:100%"></div>
+    </div>
+
+    <!-- PRICING PAGE -->
+    <div id="pricing-page" class="hidden-page container-wide">
+      <div style="margin-top: 120px;"><h1 class="section-title">Simple, transparent pricing</h1><p style="text-align:center">No hidden fees. Scale as you grow.</p></div>
+      <div class="pricing-grid">
+        <div class="pricing-card"><h3>Starter</h3><div class="price">$2,499<span style="font-size:1rem">/project</span></div><ul class="feature-list"><li><i class="fas fa-check-circle" style="color:#2563eb"></i> Custom MVP in 4-6 weeks</li><li><i class="fas fa-check-circle"></i> Basic design & frontend</li><li><i class="fas fa-check-circle"></i> 30 days support</li></ul><a href="#" class="btn-primary" style="width:100%;text-align:center; display:inline-block" data-nav="contact">Get started</a></div>
+        <div class="pricing-card popular"><h3>Pro <span style="background:#2563eb; color:white; padding:2px 8px; border-radius:30px; font-size:0.7rem;">POPULAR</span></h3><div class="price">$6,900<span style="font-size:1rem">/project</span></div><ul class="feature-list"><li><i class="fas fa-check-circle"></i> Full-stack custom dev</li><li><i class="fas fa-check-circle"></i> AI/ML feature integration</li><li><i class="fas fa-check-circle"></i> 6 months maintenance</li><li><i class="fas fa-check-circle"></i> Cloud deployment (AWS)</li></ul><a href="#" class="btn-primary" data-nav="contact">Talk to sales</a></div>
+        <div class="pricing-card"><h3>Enterprise</h3><div class="price">Custom</div><ul class="feature-list"><li><i class="fas fa-check-circle"></i> Dedicated engineering team</li><li><i class="fas fa-check-circle"></i> SLA 99.99% uptime</li><li><i class="fas fa-check-circle"></i> White-label solutions</li><li><i class="fas fa-check-circle"></i> On-prem / hybrid cloud</li></ul><a href="#" class="btn-outline" data-nav="contact">Contact enterprise</a></div>
+      </div>
+      <div class="faq-section"><h2 class="section-title">FAQs</h2><div class="faq-item"><strong>What’s included in the Pro plan?</strong><p>Full-cycle development, UI/UX design, API integrations, testing, and 6 months of technical support.</p></div><div class="faq-item"><strong>Can I upgrade later?</strong><p>Absolutely. Scale from Starter to Enterprise seamlessly.</p></div><div class="faq-item"><strong>Is there a refund policy?</strong><p>We offer milestone-based satisfaction guarantee. Contact for details.</p></div></div>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="about-page" class="hidden-page container-wide">
+      <div style="margin-top: 120px;"><h1 class="section-title">Driven by purpose, powered by code</h1><p style="text-align:center">Vildex was born to bridge the gap between visionary ideas and world-class engineering.</p></div>
+      <div class="benefits-grid"><div class="benefit-card"><i class="fas fa-bullseye"></i><h3>Mission</h3><p>Empower businesses with future-proof software that creates lasting impact.</p></div><div class="benefit-card"><i class="fas fa-eye"></i><h3>Vision</h3><p>A world where every organization can innovate fearlessly through technology.</p></div><div class="benefit-card"><i class="fas fa-handshake"></i><h3>Trust</h3><p>ISO 27001 certified, 98% client retention, and 100+ successful deliveries.</p></div></div>
+      <div style="background:#f1f5f9; border-radius:2rem; padding:2rem; margin:2rem 0;"><h3>Our story</h3><p>Founded in 2020 by engineers who believed software could be both beautiful and bulletproof. Today, Vildex serves clients across North America, Europe, and Asia — delivering digital excellence with a human touch.</p></div>
+      <div><h3>Core values</h3><div class="benefits-grid"><div class="benefit-card">⚡ Relentless craftsmanship</div><div class="benefit-card">🤝 Radical transparency</div><div class="benefit-card">🌱 Long-term partnership</div></div></div>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact-page" class="hidden-page container-wide">
+      <div style="margin-top: 120px;"><h1 class="section-title">Let’s bring your vision to life</h1></div>
+      <div class="contact-wrapper">
+        <div><h3>Get in touch</h3><form id="contactForm"><input type="text" placeholder="Full name" required><input type="email" placeholder="Email address" required><textarea rows="4" placeholder="Tell us about your project..."></textarea><button type="submit" class="btn-primary">Send message <i class="fas fa-paper-plane"></i></button><p class="form-message" style="margin-top:10px;"></p></form></div>
+        <div><i class="fas fa-map-marker-alt fa-2x"></i><p><strong>HQ</strong><br>123 Innovation Drive, Austin, TX 78701</p><i class="fas fa-envelope"></i><p>vilsoftsol@gmail.com</p><i class="fas fa-phone-alt"></i><p>+1 (888) 432-6789</p><img src="https://placehold.co/400x200?text=Map+Demo" style="width:100%; border-radius:1rem; margin-top:1rem;" alt="office map demo"></div>
+      </div>
+    </div>
+
+    <!-- BLOG PAGE (demo articles) -->
+    <div id="blog-page" class="hidden-page container-wide">
+      <div style="margin-top: 120px;"><h1 class="section-title">Insights & resources</h1><p>Actionable tips from software leaders</p></div>
+      <div class="blog-grid">
+        <div class="blog-card"><img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=500&auto=format" alt="blog"><div class="blog-content"><h3>AI trends 2025</h3><p>How generative AI reshapes business workflows.</p><a href="#" class="btn-outline" style="padding:6px 16px; display:inline-block;">Read more →</a></div></div>
+        <div class="blog-card"><img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=500&auto=format" alt="code"><div class="blog-content"><h3>Scaling React apps</h3><p>Performance patterns for enterprise growth.</p><a href="#" class="btn-outline">Read more →</a></div></div>
+        <div class="blog-card"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500&auto=format" alt="devops"><div class="blog-content"><h3>DevOps culture</h3><p>Speed up delivery without breaking things.</p><a href="#" class="btn-outline">Read more →</a></div></div>
+      </div>
+    </div>
+
+    <!-- AUTH PAGES (signup / login / reset) -->
+    <div id="signup-page" class="hidden-page"><div class="auth-container"><h2>Create account</h2><form id="signupForm"><input type="text" placeholder="Full name" required><input type="email" placeholder="Email" required><input type="password" placeholder="Password" required><button type="submit" class="btn-primary w-100">Sign up free</button><p style="margin-top:1rem">Already have an account? <a href="#" data-nav="login">Log in</a></p></form></div></div>
+    <div id="login-page" class="hidden-page"><div class="auth-container"><h2>Welcome back</h2><form id="loginForm"><input type="email" placeholder="Email" required><input type="password" placeholder="Password" required><button type="submit" class="btn-primary w-100">Login</button><p><a href="#" data-nav="reset-password">Forgot password?</a></p></form></div></div>
+    <div id="reset-password-page" class="hidden-page"><div class="auth-container"><h2>Reset password</h2><form id="resetForm"><input type="email" placeholder="Registered email" required><button type="submit" class="btn-primary">Send reset link</button></form></div></div>
+
+    <!-- LEGAL PAGES (privacy, terms, cookie) -->
+    <div id="privacy-page" class="hidden-page legal-container"><h2>Privacy Policy</h2><p>We collect minimal data to improve services. Your data is never sold. For any queries, email vilsoftsol@gmail.com. Full policy details available upon request.</p><p>Last updated: March 2025</p></div>
+    <div id="terms-page" class="hidden-page legal-container"><h2>Terms of Service</h2><p>By using Vildex services, you agree to our terms. Projects are delivered based on milestone agreements, and we guarantee professional standards.</p></div>
+    <div id="cookie-page" class="hidden-page legal-container"><h2>Cookie Policy</h2><p>We use essential cookies to improve user experience. You may disable cookies in browser settings, but some features may not work.</p></div>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div><h4>Vildex Software</h4><p>Innovation through code.</p></div>
+      <div><h4>Explore</h4><a href="#" data-nav="home" style="color:#94a3b8; display:block;">Home</a><a href="#" data-nav="product">Services</a><a href="#" data-nav="pricing">Pricing</a><a href="#" data-nav="blog">Blog</a></div>
+      <div><h4>Legal</h4><a href="#" data-nav="privacy">Privacy</a><a href="#" data-nav="terms">Terms</a><a href="#" data-nav="cookie">Cookie</a></div>
+      <div><h4>Connect</h4><i class="fab fa-twitter"></i> <i class="fab fa-linkedin"></i> <i class="fab fa-github"></i><p>vilsoftsol@gmail.com</p></div>
+    </div>
+    <div class="footer-bottom">© 2025 Vildex Software Solution — All rights reserved.</div>
+  </footer>
+
+  <script>
+    (function(){
+      const pages = ['home','product','pricing','about','contact','blog','signup','login','reset-password','privacy','terms','cookie'];
+      const container = document.getElementById('app-root');
+      function showPage(pageId){
+        pages.forEach(p=>{
+          const el = document.getElementById(`${p}-page`);
+          if(el) el.classList.add('hidden-page');
+          if(el) el.classList.remove('active-page');
+        });
+        const activeEl = document.getElementById(`${pageId}-page`);
+        if(activeEl){
+          activeEl.classList.remove('hidden-page');
+          activeEl.classList.add('active-page');
+        }
+        window.scrollTo({top:0,behavior:'smooth'});
+        updateActiveNav(pageId);
+      }
+      function updateActiveNav(pageId){
+        document.querySelectorAll('.nav-list li a').forEach(link=>{
+          const linkPage = link.getAttribute('data-page');
+          if(linkPage === pageId) link.classList.add('active');
+          else link.classList.remove('active');
+        });
+      }
+      document.querySelectorAll('[data-nav]').forEach(el=>{
+        el.addEventListener('click',(e)=>{
+          e.preventDefault();
+          const page = el.getAttribute('data-nav');
+          if(page && pages.includes(page)) showPage(page);
+        });
+      });
+      document.querySelectorAll('.nav-list li a').forEach(link=>{
+        link.addEventListener('click',(e)=>{
+          e.preventDefault();
+          const page = link.getAttribute('data-page');
+          if(page && pages.includes(page)) showPage(page);
+        });
+      });
+      function toast(msg){
+        let t = document.createElement('div'); t.className='toast-msg'; t.innerText=msg; document.body.appendChild(t);
+        setTimeout(()=>t.remove(),3000);
+      }
+      document.getElementById('contactForm')?.addEventListener('submit',(e)=>{
+        e.preventDefault(); toast('✅ Message sent (demo). We’ll reply within 24h.'); e.target.reset();
+      });
+      document.getElementById('signupForm')?.addEventListener('submit',(e)=>{e.preventDefault(); toast('🎉 Account created (demo). Check your email!'); showPage('login');});
+      document.getElementById('loginForm')?.addEventListener('submit',(e)=>{e.preventDefault(); toast('🔐 Logged in (demo mode). Welcome!'); showPage('home');});
+      document.getElementById('resetForm')?.addEventListener('submit',(e)=>{e.preventDefault(); toast('📧 Reset link sent (demo)'); showPage('login');});
+      showPage('home');
+    })();
+  </script>
+</body>
+</html>
